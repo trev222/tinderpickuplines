@@ -1,0 +1,16 @@
+{
+  "name": "pickup-line-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A static, context-aware pickup line library for GitHub Pages.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/validate.mjs",
+    "test": "npm run build && npm run check",
+    "serve": "python3 -m http.server 4173 --directory _site"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

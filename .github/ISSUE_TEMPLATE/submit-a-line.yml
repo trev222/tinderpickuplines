@@ -1,0 +1,71 @@
+name: Submit a pickup line
+description: Suggest an original, respectful line for editorial review.
+title: "Line submission: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. GitHub issues are public—do not include names, screenshots, profiles, private conversations, or contact information.
+  - type: textarea
+    id: line
+    attributes:
+      label: The line
+      description: Write the exact wording you would like us to review.
+      placeholder: Your original pickup line…
+    validations:
+      required: true
+  - type: dropdown
+    id: vibe
+    attributes:
+      label: Best-fit vibe
+      options:
+        - Funny
+        - Cute
+        - Cheesy
+        - Clever
+        - Nerdy
+        - Bold but respectful
+    validations:
+      required: true
+  - type: checkboxes
+    id: situations
+    attributes:
+      label: Best-fit situation
+      options:
+        - label: Dating apps
+        - label: Texting
+        - label: In person
+    validations:
+      required: true
+  - type: textarea
+    id: followup
+    attributes:
+      label: What could someone say next?
+      placeholder: A connected, open-ended follow-up…
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Origin
+      options:
+        - I wrote this line
+        - I adapted a familiar classic
+        - I know the original source and will provide it below
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source, if applicable
+      description: Add a public URL or creator credit when the line is not entirely your own.
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Submission check
+      options:
+        - label: I have not included personal or private information.
+          required: true
+        - label: This line leaves room for a comfortable no and does not target a protected identity.
+          required: true

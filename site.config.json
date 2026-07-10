@@ -1,0 +1,11 @@
+{
+  "name": "Pickup Line Lab",
+  "tagline": "Say something better than hey.",
+  "description": "A playful, context-aware library of pickup lines with tone ratings, follow-up ideas, and respectful flirting advice.",
+  "baseUrl": "https://www.tinderpickuplines.com",
+  "repositoryUrl": "https://github.com/trev222/tinderpickuplines",
+  "locale": "en_US",
+  "language": "en",
+  "author": "Pickup Line Lab editors",
+  "reviewedDate": "2026-07-10"
+}
