@@ -2,7 +2,7 @@
 
 Pickup Line Lab is a static, context-aware collection of 100 pickup lines with tone ratings, suggested follow-ups, practical guides, and an annotated dating-resource directory. It uses plain HTML, CSS, and JavaScript and is designed for GitHub Pages.
 
-The public brand is intentionally independent and does not imitate or claim affiliation with Tinder or any other dating platform.
+The public brand is a Swiperino project and remains distinct from Tinder and every other dating platform; it does not imitate or claim affiliation with them.
 
 ## Run it locally
 

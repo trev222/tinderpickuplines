@@ -14,6 +14,9 @@ const [config, lines, guides, resources] = await Promise.all([
 const failures = [];
 const notes = [];
 
+check(config.swiperinoUrl === "https://swiperino.com/", "Swiperino must use its clean canonical homepage URL.");
+check(/^https:\/\/swiperino\.com\/\?utm_source=tinderpickuplines\.com&utm_medium=referral&utm_campaign=pickup_line_lab$/.test(config.swiperinoCampaignUrl), "Swiperino campaign URL must retain the expected attribution parameters.");
+
 check(lines.length === 100, `Expected 100 lines; found ${lines.length}.`);
 check(new Set(lines.map((line) => line.id)).size === lines.length, "Pickup-line IDs must be unique.");
 
@@ -137,6 +140,12 @@ for (const line of lines) {
   check(libraryHtml.includes(`id="line-${line.id}"`), `Library HTML is missing ${line.id}.`);
 }
 check((libraryHtml.match(/data-line data-line-id=/g) || []).length === 100, "The crawlable library must render exactly 100 line cards.");
+
+const homeHtml = await readFile(path.join(output, "index.html"), "utf8");
+check((homeHtml.match(/data-swiperino-link=/g) || []).length >= 3, "Home page must include header, feature, and footer links to Swiperino.");
+check(homeHtml.includes("https://swiperino.com/"), "Home page must include a clean Swiperino backlink.");
+check(homeHtml.includes("utm_source=tinderpickuplines.com&amp;utm_medium=referral&amp;utm_campaign=pickup_line_lab"), "Home page must include the attributed Swiperino campaign link.");
+check(homeHtml.includes(`<link rel="canonical" href="${config.baseUrl}/">`), "Home page canonical must remain on Pickup Line Lab.");
 
 for (const category of allowedCategories) {
   const html = await readFile(path.join(output, `pickup-lines/${category}/index.html`), "utf8");
